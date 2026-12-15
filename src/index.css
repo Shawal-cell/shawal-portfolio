@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f2f4fa;
+  --surface: #ffffff;
+  --raised: #e8ecf7;
+  --ink: #0c1430;
+  --muted: #4d587a;
+  --line: #d5dbec;
+  --cyan: #0a8fa8;
+  --violet: #6d3fe0;
+  --glass: rgba(255, 255, 255, 0.7);
+}
+
+.dark {
+  --bg: #0a1024;
+  --surface: #111a36;
+  --raised: #17224a;
+  --ink: #eef2ff;
+  --muted: #a3aed2;
+  --line: #243060;
+  --cyan: #2ee6f2;
+  --violet: #9b74ff;
+  --glass: rgba(17, 26, 54, 0.62);
+}
+
+@theme inline {
+  --font-display: 'Unbounded Variable', system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-cyan: var(--cyan);
+  --color-violet: var(--violet);
+  --color-glass: var(--glass);
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--cyan) 35%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.measure {
+  max-width: 64ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
